@@ -1,8 +1,8 @@
 class Kenv < Formula
   desc "Keep secrets in a dedicated, auto-locking macOS keychain and pass them per command"
   homepage "https://github.com/masaki39/kenv"
-  url "https://github.com/masaki39/kenv/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "b8a0c45e0c527b1d0cb6c6a0f50cae8d2c1436f15f1d86f9c9e2312b90cdc655"
+  url "https://github.com/masaki39/kenv/archive/refs/tags/v0.1.2.tar.gz"
+  sha256 "4846c660b6f7191be8859366d1ceddc19d17fd04835aab2b40bd5dcc1a0749ad"
   license "MIT"
   depends_on :macos
 
