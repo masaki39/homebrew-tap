@@ -1,33 +1,44 @@
 # homebrew-tap
 
-Homebrew tap for shell utility tools.
-
-## Install
+Homebrew tap for small macOS shell utilities by masaki39.
 
 ```sh
-brew tap masaki39/tap
+brew install masaki39/tap/<tool>
 ```
+
+You do not need `brew tap masaki39/tap` first: `brew install` adds the tap automatically.
 
 ## Tools
 
-### ghq-fzf
+| Tool | What it does | Install |
+|---|---|---|
+| [ghq-fzf](https://github.com/masaki39/ghq-fzf) | Interactive ghq repository picker with fzf | `brew install masaki39/tap/ghq-fzf` |
+| [typewriter](bin/typewriter) | Types text char by char, or shows fortune messages | `brew install masaki39/tap/typewriter` |
+| [csl](bin/csl) | Zotero CSL style picker, copies to the clipboard | `brew install masaki39/tap/csl` |
+| [emoji](bin/emoji) | Emoji picker, copies to the clipboard | `brew install masaki39/tap/emoji` |
+| [html2png](https://github.com/masaki39/quicklook.yazi) | Renders a local HTML file to PNG with WebKit | `brew install masaki39/tap/html2png` |
+| [kenv](https://github.com/masaki39/kenv) | Keeps API keys in an auto-locking macOS keychain and passes them per command | `brew install masaki39/tap/kenv` |
 
-Interactive repository picker powered by ghq + fzf. Works out of the box — no configuration required.
+ghq-fzf and kenv need a one-time setup after installing (`ghq-fzf install`, `kenv init`).
 
-→ [Documentation](https://github.com/masaki39/ghq-fzf)
+## Usage
+
+<details>
+<summary><b>ghq-fzf</b></summary>
+
+Interactive repository picker powered by ghq + fzf. Works out of the box, no configuration required. See the [documentation](https://github.com/masaki39/ghq-fzf).
 
 ```sh
 brew install masaki39/tap/ghq-fzf
 ghq-fzf install
 ```
 
-### typewriter
+</details>
+
+<details>
+<summary><b>typewriter</b></summary>
 
 Displays text with a typewriter effect.
-
-```sh
-brew install masaki39/tap/typewriter
-```
 
 ```sh
 typewriter "Hello, World!"   # type message char by char (press any key to skip)
@@ -35,25 +46,23 @@ typewriter                   # continuous fortune mode
 typewriter --help
 ```
 
-### csl
+</details>
+
+<details>
+<summary><b>csl</b></summary>
 
 Interactive Zotero CSL style selector with clipboard integration.
-
-```sh
-brew install masaki39/tap/csl
-```
 
 ```sh
 csl --help
 ```
 
-### emoji
+</details>
+
+<details>
+<summary><b>emoji</b></summary>
 
 Interactive emoji picker with clipboard integration.
-
-```sh
-brew install masaki39/tap/emoji
-```
 
 ```sh
 emoji           # open interactive picker
@@ -61,39 +70,42 @@ emoji face      # open picker with pre-filled search
 emoji --help
 ```
 
-### airdrop-cli
+</details>
 
-Send files via AirDrop from the terminal. Fork of [vldmrkl/airdrop-cli](https://github.com/vldmrkl/airdrop-cli) that fixes the broken published release and a process that would otherwise hang forever if the AirDrop panel is dismissed without completing a share.
-
-→ [Documentation](https://github.com/masaki39/airdrop-cli)
-
-```sh
-brew install masaki39/tap/airdrop-cli
-```
-
-```sh
-airdrop /path/to/file
-```
-
-### html2png
+<details>
+<summary><b>html2png</b></summary>
 
 Renders a local HTML file to PNG with WebKit. Helper for [quicklook.yazi](https://github.com/masaki39/quicklook.yazi), which uses it to preview legacy Office files (`.xls` / `.doc` / `.ppt`).
-
-→ [Documentation](https://github.com/masaki39/quicklook.yazi)
-
-```sh
-brew install masaki39/tap/html2png
-```
 
 ```sh
 html2png in.html out.png 1920
 ```
 
----
+</details>
+
+<details>
+<summary><b>kenv</b></summary>
+
+Keeps API keys in a dedicated, auto-locking macOS keychain and passes them to one command at a time as environment variables. See the [documentation](https://github.com/masaki39/kenv).
+
+```sh
+kenv init                                   # once per machine
+kenv set OPENAI_API_KEY                     # hidden prompt
+kenv run OPENAI_API_KEY -- python main.py   # only this process sees the key
+```
+
+</details>
+
+## Archived
+
+| Tool | Status |
+|---|---|
+| ~~[airdrop-cli](https://github.com/masaki39/airdrop-cli)~~ | Deprecated. The fork is archived and no longer maintained. `brew install` still works but shows a warning. |
 
 ## For Developers
 
-### Adding a new version
+<details>
+<summary><b>Releasing a new version</b></summary>
 
 Each tool is versioned independently using per-tool tags (e.g. `ghq-fzf-v1.0.0`).
 
@@ -109,3 +121,5 @@ Each tool is versioned independently using per-tool tags (e.g. `ghq-fzf-v1.0.0`)
    curl -sL https://github.com/masaki39/homebrew-tap/archive/refs/tags/<tool>-v<version>.tar.gz | shasum -a 256
    ```
 5. Update `sha256` in the formula and push to `main`
+
+</details>
