@@ -1,8 +1,8 @@
 class Mirr < Formula
   desc "Mirror a directory to an exFAT drive with rsync and a dated trash"
   homepage "https://github.com/masaki39/mirr"
-  url "https://github.com/masaki39/mirr/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "401e62dd59bd58cb5cb1de4ddc9002e3e3bda3e7789b83220f56b12eebe1fe05"
+  url "https://github.com/masaki39/mirr/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "be5e9714ced0bc7a2e5a6426a669ae1fd844b6e644f138f87b80e2b702bbaae4"
   license "MIT"
   depends_on :macos
   depends_on "rsync"
