@@ -18,6 +18,7 @@ You do not need `brew tap masaki39/tap` first: `brew install` adds the tap autom
 | [emoji](bin/emoji) | Emoji picker, copies to the clipboard | `brew install masaki39/tap/emoji` |
 | [html2png](https://github.com/masaki39/quicklook.yazi) | Renders a local HTML file to PNG with WebKit | `brew install masaki39/tap/html2png` |
 | [kenv](https://github.com/masaki39/kenv) | Keeps API keys in an auto-locking macOS keychain and passes them per command | `brew install masaki39/tap/kenv` |
+| [mirr](https://github.com/masaki39/mirr) | Mirrors a directory to an exFAT drive with rsync, keeping deleted files in a dated trash | `brew install masaki39/tap/mirr` |
 
 ghq-fzf and kenv need a one-time setup after installing (`ghq-fzf install`, `kenv init`).
 
@@ -92,6 +93,18 @@ Keeps API keys in a dedicated, auto-locking macOS keychain and passes them to on
 kenv init                                   # once per machine
 kenv set OPENAI_API_KEY                     # hidden prompt
 kenv run OPENAI_API_KEY -- python main.py   # only this process sees the key
+```
+
+</details>
+
+<details>
+<summary><b>mirr</b></summary>
+
+Mirrors a directory to an external drive with `rsync --delete`. Deleted or overwritten files go to a dated trash folder, and exFAT quirks (NFD names, `._*` sidecars) are handled. See the [documentation](https://github.com/masaki39/mirr).
+
+```sh
+mirr -n ~/notes "/Volumes/Drive/backup"   # dry run
+mirr ~/notes "/Volumes/Drive/backup"      # mirror to /Volumes/Drive/backup/notes
 ```
 
 </details>
