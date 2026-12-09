@@ -1,8 +1,8 @@
 class GhqFzf < Formula
   desc "Interactive ghq repository picker with fzf"
   homepage "https://github.com/masaki39/ghq-fzf"
-  url "https://github.com/masaki39/ghq-fzf/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "30b5ff46974a3d4b45f2cc7ed9ca3e56890aa62d70e4aacacbfdc1dd104459f8"
+  url "https://github.com/masaki39/ghq-fzf/archive/refs/tags/v0.2.1.tar.gz"
+  sha256 "7f91c71cbd33234462d568ce6b9579b746187694b482b71b1bea6d64fa08d4b6"
 
   depends_on "fzf"
   depends_on "ghq"
